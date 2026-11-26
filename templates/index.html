@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Sales Analytics Dashboard
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+    ></script>
+
+</head>
+
+
+<body>
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2>
+            Sales Analytics
+        </h2>
+
+        <p class="side-subtitle">
+            Business Intelligence
+        </p>
+
+
+        <div class="menu active">
+            Dashboard
+        </div>
+
+        <div class="menu">
+            Sales Analysis
+        </div>
+
+        <div class="menu">
+            Products
+        </div>
+
+        <div class="menu">
+            Regions
+        </div>
+
+
+        <div class="tech-box">
+
+            <strong>Technology</strong>
+
+            <span>Python</span>
+            <span>Pandas</span>
+            <span>SQLite</span>
+            <span>Flask</span>
+            <span>JavaScript</span>
+            <span>Power BI</span>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+        <header>
+
+            <div>
+
+                <p class="eyebrow">
+                    BUSINESS INTELLIGENCE
+                </p>
+
+                <h1>
+                    Sales Analytics Dashboard
+                </h1>
+
+                <p class="subtitle">
+                    Sales performance and business insights
+                </p>
+
+            </div>
+
+
+            <div class="status">
+                ● Live from SQLite
+            </div>
+
+        </header>
+
+
+
+        <!-- KPI CARDS -->
+
+        <section class="cards">
+
+
+            <div class="card">
+
+                <p>
+                    Total Sales
+                </p>
+
+                <h2 id="totalSales">
+                    ₹0
+                </h2>
+
+                <small>
+                    Overall revenue
+                </small>
+
+            </div>
+
+
+            <div class="card">
+
+                <p>
+                    Total Profit
+                </p>
+
+                <h2 id="totalProfit">
+                    ₹0
+                </h2>
+
+                <small>
+                    Overall profit
+                </small>
+
+            </div>
+
+
+            <div class="card">
+
+                <p>
+                    Total Quantity
+                </p>
+
+                <h2 id="totalQuantity">
+                    0
+                </h2>
+
+                <small>
+                    Units sold
+                </small>
+
+            </div>
+
+
+            <div class="card">
+
+                <p>
+                    Total Orders
+                </p>
+
+                <h2 id="totalOrders">
+                    0
+                </h2>
+
+                <small>
+                    Sales records
+                </small>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- EXTRA INFO -->
+
+        <section class="info-strip">
+
+            <div>
+
+                <span>
+                    Average Profit Margin
+                </span>
+
+                <strong id="avgMargin">
+                    0%
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Data Period
+                </span>
+
+                <strong>
+                    Jan - Jun 2026
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Database
+                </span>
+
+                <strong>
+                    SQLite
+                </strong>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CHARTS -->
+
+        <section class="charts">
+
+
+            <div class="chart-card wide">
+
+                <h2>
+                    Monthly Sales Trend
+                </h2>
+
+                <p>
+                    Monthly revenue performance
+                </p>
+
+                <div class="chart-container">
+
+                    <canvas
+                        id="monthlyChart"
+                    ></canvas>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-card">
+
+                <h2>
+                    Sales by Category
+                </h2>
+
+                <p>
+                    Category contribution
+                </p>
+
+                <div class="chart-container">
+
+                    <canvas
+                        id="categoryChart"
+                    ></canvas>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-card">
+
+                <h2>
+                    Sales by Region
+                </h2>
+
+                <p>
+                    Regional contribution
+                </p>
+
+                <div class="chart-container">
+
+                    <canvas
+                        id="regionChart"
+                    ></canvas>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- PRODUCT TABLE -->
+
+        <section class="table-card">
+
+            <h2>
+                Product Performance
+            </h2>
+
+            <p>
+                Revenue, profit and quantity by product
+            </p>
+
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Product
+                            </th>
+
+                            <th>
+                                Sales
+                            </th>
+
+                            <th>
+                                Profit
+                            </th>
+
+                            <th>
+                                Quantity
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="productTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SALES TABLE -->
+
+        <section class="table-card">
+
+            <h2>
+                Sales Records
+            </h2>
+
+            <p>
+                Detailed cleaned sales data
+            </p>
+
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Date</th>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Region</th>
+                            <th>Sales</th>
+                            <th>Profit</th>
+                            <th>Margin</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="salesTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <footer>
+
+            Sales Analytics & Business Intelligence Project
+
+        </footer>
+
+
+    </main>
+
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
+
+
+</body>
+
+</html>
